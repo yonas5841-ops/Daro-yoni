@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Daro♡ — Waa'ee Keenya</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--rose:#e05c7a;--rose2:#c8415e;--peach:#f0876a;--gold:#e8b84b;--bg:#fdf4f0;--card:#ffffff;--ink:#2d1a22;--soft:#7a5060;--border:rgba(224,92,122,0.15);--shadow:0 4px 28px rgba(224,92,122,0.13)}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;pointer-events:none;z-index:0}
+.blob1{top:-160px;right:-160px;width:420px;height:420px;background:radial-gradient(circle,rgba(224,92,122,0.14) 0%,transparent 65%);animation:drift 9s ease-in-out infinite alternate}
+.blob2{bottom:-120px;left:-120px;width:360px;height:360px;background:radial-gradient(circle,rgba(232,184,75,0.12) 0%,transparent 65%);animation:drift 11s ease-in-out infinite alternate-reverse}
+.blob3{top:40%;right:-80px;width:200px;height:200px;background:radial-gradient(circle,rgba(240,135,106,0.1) 0%,transparent 65%);animation:drift 7s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(15px,20px) scale(1.06)}}
+.petal{position:fixed;font-size:16px;pointer-events:none;z-index:0;animation:petalFall linear infinite;opacity:0}
+@keyframes petalFall{0%{opacity:0;transform:translateY(-20px) rotate(0deg)}10%{opacity:.7}90%{opacity:.3}100%{opacity:0;transform:translateY(105vh) rotate(360deg)}}
+.app{position:relative;z-index:1;max-width:430px;margin:0 auto;min-height:100vh}
+.screen{display:none}
+.screen.active{display:block;animation:slideUp .45s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes slideUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.intro-hero{text-align:center;padding:52px 24px 28px}
+.heart-big{font-size:64px;display:inline-block;animation:heartbeat 2.2s ease-in-out infinite;margin-bottom:16px;filter:drop-shadow(0 4px 16px rgba(224,92,122,.4))}
+@keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.2)}28%{transform:scale(1.05)}42%{transform:scale(1.15)}}
+.from-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,rgba(224,92,122,.1),rgba(232,184,75,.1));border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--rose);margin-bottom:18px}
+.intro-title{font-family:'Lora',serif;font-size:36px;font-weight:600;line-height:1.25;color:var(--ink);margin-bottom:10px}
+.intro-title em{color:var(--rose);font-style:italic}
+.intro-sub{font-size:14px;color:var(--soft);line-height:1.7;max-width:300px;margin:0 auto 28px}
+.card{margin:0 16px 12px;background:var(--card);border-radius:22px;padding:24px 20px;box-shadow:var(--shadow);border:1px solid var(--border);position:relative;overflow:hidden;animation:slideUp .4s ease forwards}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--rose),var(--peach),var(--gold))}
+.card-icon{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,rgba(224,92,122,.12),rgba(232,184,75,.1));display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px;border:1px solid rgba(224,92,122,.12)}
+.card h3{font-family:'Lora',serif;font-size:17px;color:var(--ink);margin-bottom:7px}
+.card p{font-size:13px;color:var(--soft);line-height:1.7}
+.quote-block{background:linear-gradient(135deg,rgba(224,92,122,.07),rgba(232,184,75,.05));border-left:3px solid var(--rose);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0 0;font-family:'Lora',serif;font-size:13px;font-style:italic;color:var(--rose2);line-height:1.65}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 32px);margin:0 16px;padding:16px;border:none;border-radius:16px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .18s}
+.btn-p{background:linear-gradient(135deg,var(--rose),var(--rose2));color:white;box-shadow:0 6px 24px rgba(224,92,122,.38)}
+.btn-p:active{transform:scale(.97)}
+.btn-g{background:transparent;color:var(--soft);border:1.5px solid var(--border);font-size:13px;font-weight:500;margin-top:10px}
+.btn-g:active{background:rgba(224,92,122,.05)}
+.quiz-top{padding:18px 16px 10px;display:flex;align-items:center;gap:12px}
+.back-btn{width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--border);cursor:pointer;font-size:18px;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.05);color:var(--ink)}
+.prog-wrap{flex:1}
+.prog-meta{display:flex;justify-content:space-between;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.prog-track{height:5px;background:rgba(224,92,122,.1);border-radius:5px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(to right,var(--rose),var(--gold));border-radius:5px;transition:width .55s cubic-bezier(.22,1,.36,1)}
+.q-card{margin:6px 16px 0;background:var(--card);border-radius:22px;padding:24px 20px 20px;box-shadow:var(--shadow);border:1px solid var(--border);position:relative;overflow:hidden}
+.q-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--rose),var(--peach),var(--gold))}
+.q-cat{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--rose);margin-bottom:14px}
+.q-text{font-family:'Lora',serif;font-size:20px;line-height:1.45;color:var(--ink);margin-bottom:6px}
+.q-sub{font-size:12.5px;color:var(--soft);line-height:1.5;margin-bottom:20px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{padding:13px 15px;background:rgba(253,244,240,.8);border:1.5px solid transparent;border-radius:13px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .2s;text-align:left}
+.opt:active{transform:scale(.985)}
+.opt.sel{background:rgba(224,92,122,.08);border-color:var(--rose)}
+.opt-dot{width:22px;height:22px;border-radius:50%;flex-shrink:0;border:2px solid rgba(0,0,0,.12);background:transparent;transition:all .2s;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white}
+.opt.sel .opt-dot{background:var(--rose);border-color:var(--rose)}
+.opt-lbl{font-size:13.5px;color:var(--soft);line-height:1.45;transition:color .2s}
+.opt.sel .opt-lbl{color:var(--ink);font-weight:500}
+.q-textarea{width:100%;padding:14px 16px;background:rgba(253,244,240,.8);border:1.5px solid var(--border);border-radius:13px;resize:none;font-family:'Nunito',sans-serif;font-size:14px;color:var(--ink);outline:none;transition:border .2s;line-height:1.6}
+.q-textarea:focus{border-color:var(--rose)}
+.q-textarea::placeholder{color:rgba(122,80,96,.4)}
+.nav-row{margin-top:16px}
+.nav-row .btn{margin:0;width:100%}
+.score-hero{margin:20px 16px 14px;background:linear-gradient(135deg,var(--rose),var(--rose2),#a0283c);border-radius:24px;padding:32px 24px;text-align:center;box-shadow:0 10px 36px rgba(224,92,122,.38);position:relative;overflow:hidden}
+.score-hero::after{content:'✦';position:absolute;top:12px;right:18px;font-size:32px;opacity:.12;color:white}
+.score-tag{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:10px}
+.score-num{font-family:'Lora',serif;font-size:72px;font-weight:600;color:white;line-height:1;margin-bottom:4px}
+.score-num sup{font-size:30px;opacity:.7}
+.score-lbl{font-family:'Lora',serif;font-size:18px;font-style:italic;color:rgba(255,255,255,.9);margin-bottom:10px}
+.score-desc{font-size:13px;color:rgba(255,255,255,.75);line-height:1.6;max-width:280px;margin:0 auto}
+.sec-title{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--soft);padding:18px 20px 8px}
+.ins-card{margin:0 16px 10px;background:var(--card);border-radius:18px;padding:18px 18px 16px;box-shadow:0 2px 16px rgba(0,0,0,.05);border:1px solid var(--border);animation:slideUp .4s ease forwards;opacity:0}
+.ins-card:nth-child(1){animation-delay:.08s}.ins-card:nth-child(2){animation-delay:.16s}
+.ins-card:nth-child(3){animation-delay:.24s}.ins-card:nth-child(4){animation-delay:.32s}
+.ins-card:nth-child(5){animation-delay:.4s}
+.ins-icon{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px}
+.ins-card h4{font-family:'Lora',serif;font-size:15px;color:var(--ink);margin-bottom:6px}
+.ins-card p{font-size:12.5px;color:var(--soft);line-height:1.7}
+.ins-tag{display:inline-block;margin-top:9px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 11px;border-radius:20px}
+.tips-card{margin:0 16px 10px;background:var(--card);border-radius:18px;padding:18px 18px 16px;box-shadow:0 2px 16px rgba(0,0,0,.05);border:1px solid var(--border)}
+.tips-card h4{font-family:'Lora',serif;font-size:16px;color:var(--ink);margin-bottom:14px}
+.tip-row{display:flex;gap:12px;align-items:flex-start;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(224,92,122,.08)}
+.tip-row:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0}
+.tip-n{width:28px;height:28px;border-radius:9px;flex-shrink:0;background:linear-gradient(135deg,var(--rose),var(--rose2));color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tip-txt{font-size:12.5px;color:var(--soft);line-height:1.65}
+.tip-txt strong{color:var(--ink)}
+.love-msg{margin:0 16px 14px;background:linear-gradient(135deg,rgba(224,92,122,.08),rgba(232,184,75,.06));border:1px solid rgba(224,92,122,.2);border-radius:18px;padding:22px 20px;text-align:center}
+.love-msg p{font-family:'Lora',serif;font-size:15px;font-style:italic;color:var(--rose2);line-height:1.7}
+.love-msg .sig{font-size:12px;color:var(--soft);margin-top:8px;font-style:normal;font-family:'Nunito',sans-serif}
+.btns-wrap{padding:0 16px 52px;display:flex;flex-direction:column;gap:10px}
+.btns-wrap .btn{margin:0;width:100%}
+.fheart{position:fixed;pointer-events:none;z-index:200;font-size:20px;animation:floatUp 2.2s ease forwards}
+@keyframes floatUp{0%{opacity:.9;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-140px) scale(.4)}}
+.confetti-p{position:fixed;pointer-events:none;z-index:999;border-radius:2px;animation:cfall 1.8s ease forwards}
+@keyframes cfall{0%{opacity:1;transform:translateY(0) rotate(0deg) scale(1)}100%{opacity:0;transform:translateY(220px) rotate(520deg) scale(.3)}}
+::-webkit-scrollbar{width:0}
+</style>
+</head>
+<body>
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+<div id="petals"></div>
+<div class="app">
+
+<!-- INTRO -->
+<div class="screen active" id="sI">
+  <div class="intro-hero">
+    <div class="heart-big">🌹</div>
+    <div class="from-badge">✦ Yonas irraa — Daro Qofaaf ✦</div>
+    <h1 class="intro-title">Daro,<br/><em>Siif Qopheesse</em> 🌸</h1>
+    <p class="intro-sub">Waan si jaaladhuu fi waan si dinqisiifadhu — hariiroo keenya waa'ee hubannoo xiqqoo si gaafachuu barbaada.</p>
+  </div>
+  <div class="card" style="animation-delay:.05s">
+    <div class="card-icon">💌</div>
+    <h3>Maaliif app kana si ergeef?</h3>
+    <p>Bilbilaan wal dubbachuuf yeroo yoo dhabnu, barnoota keetiin yeroo of kuttu — kana gidduutti si jaalachuu koo agarsiisuu barbaade. Gaaffilee muraasa deebisi, waan ani yaadu si beeksisa.</p>
+    <div class="quote-block">"Yeroo hin qabaannus, jaalalli keenya bakka hin dhabne qaba." — Yonas ♡</div>
+  </div>
+  <div class="card" style="animation-delay:.12s">
+    <div class="card-icon">🎓</div>
+    <h3>Barnoota kee nan kabaja</h3>
+    <p>Medicine barachuu — kaayyoo guddaa fi aartii dha. App kun si rakkisuuf miti. Daqiiqaa 3 fudhata — yeroo kee kabajeen qopheesse, gammachuudhaan si eeggadha.</p>
+  </div>
+  <div class="card" style="animation-delay:.2s">
+    <div class="card-icon">✨</div>
+    <h3>Maal argatta?</h3>
+    <p>Gaaffilee 8 booda — waan ani si beekuu barbaadu, karoora keenya waloon, fi gorsa jaalala keenya cimsuu argatta. Daqiiqaa 3 — banee ilaali 🌸</p>
+  </div>
+  <div style="height:16px"></div>
+  <button class="btn btn-p" onclick="startQ()">🌸 &nbsp; Jalqabi — Daqiiqaa 3</button>
+  <button class="btn btn-g" onclick="skipR()">Gaaffii malee ilaali →</button>
+  <div style="height:36px"></div>
+</div>
+
+<!-- QUIZ -->
+<div class="screen" id="sQ">
+  <div class="quiz-top">
+    <button class="back-btn" onclick="prevQ()">←</button>
+    <div class="prog-wrap">
+      <div class="prog-meta"><span id="pLbl">1 / 8</span><span id="pPct">0%</span></div>
+      <div class="prog-track"><div class="prog-fill" id="pFill" style="width:0%"></div></div>
+    </div>
+  </div>
+  <div id="qArea"></div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="sR"></div>
+
+</div>
+<script>
+(()=>{
+  const em=['🌸','🌹','✿','❀','🌺'],w=document.getElementById('petals');
+  for(let i=0;i<14;i++){
+    const e=document.createElement('div');e.className='petal';
+    e.textContent=em[i%em.length];
+    e.style.left=(Math.random()*100)+'%';
+    e.style.animationDuration=(12+Math.random()*16)+'s';
+    e.style.animationDelay=(Math.random()*20)+'s';
+    e.style.fontSize=(12+Math.random()*10)+'px';
+    w.appendChild(e);
+  }
+})();
+
+const QS=[
+  {key:'comm',cat:'Walqunnamtii',icon:'💬',
+   q:'Guyyaa barnoota cimaa kee keessaa bilbilli koo yeroo dhufuu — waan si gammachiisuu moo si dhiphisuu sitti fakkaataa?',
+   sub:'Dhugaan deebisi — hin sodaatin 😊',type:'c',
+   opts:[
+     {t:'Gammachisaa — yeroo gaarii naaf ta\'a',s:4},
+     {t:'Giddugaleessa — haala irratti hundaa\'a',s:3},
+     {t:'Yeroo tokko tokko rakkisaa natti ta\'a',s:2},
+     {t:'Yeroo koo najalaa fudhataa na rakkisa',s:1}
+   ]},
+  {key:'study',cat:'Barnoota Kee',icon:'📚',
+   q:'Barnoota medicine kee keessaa wanta kamtu caalatti si gammachiisaa?',
+   sub:'Barnoota keetiin si beekuu barbaada — dhugaan naaf himi',type:'c',
+   opts:[
+     {t:'Dhukkubsattoota gargaaruu dandeenyaa ta\'uu',s:4},
+     {t:'Barnoota haaraa fi gadi-fageenyaan barachuu',s:4},
+     {t:'Hiriyoota gaarii fi ciccimmoo barattootaa waliin argachuu',s:3},
+     {t:'Barnoota xumuraan booda carraa hojii argachuu',s:3}
+   ]},
+  {key:'time',cat:'Yeroo Argattu',icon:'⏰',
+   q:'Torban tokko keessatti yeroo bilbilaa dhuunfaaf qabdaa — dhugaan isaa meeqaa?',
+   sub:'Dhugaan deebisi — yeroo medicine barachuu qaalii dha',type:'c',
+   opts:[
+     {t:'Daqiiqaa 30ol — torban dhumaa yeroo kana qaba',s:4},
+     {t:'Daqiiqaa 10-15 guyyaa muraasaaf',s:3},
+     {t:'Ergaa gabaabduu guyyaa tokko tokkoof qofa',s:2},
+     {t:'Hedduu xiqqaa — barnoota cimaa waan ta\'eef',s:1}
+   ]},
+  {key:'feel',cat:'Miira Kee',icon:'🌙',
+   q:'Yonas yeroo dheeraa bilbiluu yoo dhabe — miira kee maal fakkaataa?',
+   sub:'Dhugaan deebisi — sirritti si beekuuf gaafadhaa 💛',type:'c',
+   opts:[
+     {t:'Waan dhabadhee — waamuun barbaada',s:4},
+     {t:'Barnoota isheef kennamuun waan fudhateen galatoomfadha',s:3},
+     {t:'Giddugaleessa — hayyamsiifadhaa',s:2},
+     {t:'Hin dhiphisu — yeroo argadheen gaarii',s:2}
+   ]},
+  {key:'dist',cat:'Addaan Fageenya',icon:'🗺️',
+   q:'Wallaggaa fi Dirre Dawaa — addaan fageenya kana akkamitti ilaalttaa?',
+   sub:'Yaada dhugaa kee naaf ibsii',type:'c',
+   opts:[
+     {t:'Rakkoo miti — jaalalli dhugaa fageenya hin beeku',s:4},
+     {t:'Na yaachisaa — garuu waliin ni furanna',s:3},
+     {t:'Ulfaataa — yeroo dheeraa wal hin arginee dhiphachaa jiraa',s:2},
+     {t:'Rakkoo guddaa natti ta\'a — maal gochuu akka qabnu hin beekne',s:1}
+   ]},
+  {key:'future',cat:'Fuuldura Keenya',icon:'🌟',
+   q:'Barnoota kee yoo xumurte, fuuldura keenya akkamitti ilaalttaa?',
+   sub:'Dhugaan deebisi — waan ati yaaddu natti himi',type:'c',
+   opts:[
+     {t:'Bakka tokkotti ta\'uuf karoorfadhee jiraa',s:4},
+     {t:'Xumuraan booda ni yaadna — yeroo hin qabu ammaa',s:3},
+     {t:'Hojii koo irratti xiyyeeffachuun barbaada ammaaf',s:2},
+     {t:'Hin beeku — kana karoorfachuuf yeroo hin arganne',s:1}
+   ]},
+  {key:'supp',cat:'Deggersa Sirrii',icon:'💪',
+   q:'Qormaata guddaa dura yoon jajjabeessuu barbaade akkamiin siif wayya?',
+   sub:'Akkaataa siif wayyu natti himi — sirriitti gochuuf barbaadaa',type:'c',
+   opts:[
+     {t:'"Ni dandeessa — sittin amana" ergaa gabaabduu',s:4},
+     {t:'Mana barumsaa seenuu dura ergaa jaalalaa ergii',s:4},
+     {t:'Waa\'ee qormaatichaa haasawii — na gaafadhuu',s:3},
+     {t:'Callisi — ofumaan cimadha, hin barbaachisu',s:2}
+   ]},
+  {key:'wish',cat:'Yaada Kee',icon:'✨',
+   q:'Waan tokko naaf barreessi — hariiroo keenya akkamitti foyyeessuu dandeenya?',
+   sub:'Dhugaan barreessi — ani dubbisaatiin jiraa 👀💛',type:'t',
+   ph:'Yaada kee natti barreessi… 🌸'}
+];
+
+let cur=0,ans={},ak=0;
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function startQ(){show('sQ');cur=0;ans={};renderQ();}
+function skipR(){showR(true);}
+
+function renderQ(){
+  const q=QS[cur];
+  const pct=Math.round((cur/QS.length)*100);
+  document.getElementById('pLbl').textContent=`${cur+1} / ${QS.length}`;
+  document.getElementById('pPct').textContent=pct+'%';
+  document.getElementById('pFill').style.width=pct+'%';
+  const sv=ans[q.key];
+  let body='';
+  if(q.type==='c'){
+    body='<div class="opts">'+q.opts.map((o,i)=>`
+      <button class="opt${sv===i?' sel':''}" onclick="pick(${i})">
+        <div class="opt-dot">${sv===i?'✓':''}</div>
+        <div class="opt-lbl">${o.t}</div>
+      </button>`).join('')+'</div>';
+  } else {
+    body=`<textarea class="q-textarea" rows="4" placeholder="${q.ph}" id="ta" oninput="ans['${q.key}']=this.value">${sv||''}</textarea>`;
+  }
+  ak++;
+  document.getElementById('qArea').innerHTML=`
+    <div class="q-card">
+      <div class="q-cat"><span>${q.icon}</span>${q.cat}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-sub">${q.sub}</div>
+      ${body}
+      <div class="nav-row">
+        <button class="btn btn-p" onclick="nxtQ()">${cur===QS.length-1?'🌹 Xumuuri':'Itti Fufi →'}</button>
+      </div>
+    </div>`;
+}
+
+function pick(i){
+  const q=QS[cur];ans[q.key]=i;
+  document.querySelectorAll('.opt').forEach((el,idx)=>{
+    el.classList.toggle('sel',idx===i);
+    el.querySelector('.opt-dot').textContent=idx===i?'✓':'';
+  });
+  hearts();
+  setTimeout(nxtQ,380);
+}
+
+function nxtQ(){
+  const q=QS[cur];
+  if(q.type==='t'){const ta=document.getElementById('ta');if(ta)ans[q.key]=ta.value;}
+  if(cur<QS.length-1){cur++;renderQ();}else showR(false);
+}
+function prevQ(){if(cur>0){cur--;renderQ();}else show('sI');}
+
+function calcS(){
+  let t=0,m=0;
+  QS.forEach(q=>{
+    if(q.type==='c'){
+      m+=Math.max(...q.opts.map(o=>o.s));
+      const a=ans[q.key];
+      t+=a!==undefined?q.opts[a].s:2;
+    }
+  });
+  return Math.min(97,Math.max(48,Math.round((t/m)*100)));
+}
+
+function getTier(s){
+  if(s>=82)return{e:'🌹',l:'Jaalalli Keenya Jabaa Dha!'};
+  if(s>=65)return{e:'💛',l:'Hariiroo Gaarii — Cimsuu Danda\'ama'};
+  if(s>=48)return{e:'🕯️',l:'Hundeen Jira — Hojii Xiqqoo'};
+  return {e:'🌱',l:'Yeroo fi Obsaan Cimsuu'};
+}
+
+function showR(demo){
+  show('sR');
+  const sc=demo?76:calcS();
+  const tr=getTier(sc);
+  const wt=ans.wish||'';
+  burst();hearts();setTimeout(hearts,700);setTimeout(hearts,1400);
+
+  document.getElementById('sR').innerHTML=`
+    <div style="height:12px"></div>
+    <div class="score-hero">
+      <div class="score-tag">✦ Walii Galtee Jaalala — Yonas & Daro ✦</div>
+      <div class="score-num">${sc}<sup>%</sup></div>
+      <div class="score-lbl">${tr.e} ${tr.l}</div>
+      <div class="score-desc">Jaalalli keenya carraadhaan jalqabe — garuu dhugaa guutuu dha. App kun si jaalachuu koo agarsiisuu fi si beekuuf qophaa'e.</div>
+    </div>
+
+    <div class="sec-title">📖 Waan Ani Beeke — Siif Barreesse</div>
+
+    <div class="ins-card">
+      <div class="ins-icon" style="background:rgba(224,92,122,.1);border:1px solid rgba(224,92,122,.15)">⏰</div>
+      <h4>Yeroo Kee Nan Beeka</h4>
+      <p>Medicine barachuu — kaayyoo guddaa fi nama boonsu dha. Yeroon kee qaalii ta'uu nan beeka. Kanaaf bilbilaan hedduu si hin dhiphisu — yeroo argattu qulqullummaansaa fayyadamna. Obsaadhaan si eeggadha.</p>
+      <span class="ins-tag" style="background:rgba(224,92,122,.08);color:#c8415e;border:1px solid rgba(224,92,122,.2)">Yeroo kee nan kabaja 🌸</span>
+    </div>
+
+    <div class="ins-card">
+      <div class="ins-icon" style="background:rgba(232,184,75,.1);border:1px solid rgba(232,184,75,.2)">📚</div>
+      <h4>Barnoota Keetiin Si Beekuu Barbaada</h4>
+      <p>"Kaleessa maal barattu?" gaaffii gabaabduu fakkaatti — garuu dhiibbaa guddaa qaba. Kaayyoo kee geessuuf cimtee hojjechuu kee amana. "Doctor Daro" jechuun na hedduu gammachiisa.</p>
+      <span class="ins-tag" style="background:rgba(232,184,75,.1);color:#a07520;border:1px solid rgba(232,184,75,.25)">Milkaayinni kee gammachuu koo 🎓</span>
+    </div>
+
+    <div class="ins-card">
+      <div class="ins-icon" style="background:rgba(240,135,106,.1);border:1px solid rgba(240,135,106,.2)">🗺️</div>
+      <h4>Fageenya Amantaadhaan Mo'adha</h4>
+      <p>Wallaggaa—Dirre Dawaa gidduutti fageenya jira — garuu yaanni koo si bira jira yeroo hunda. Amantaadhaan addaan fageenya mo'anna — yeroo wal arginnu sun addunyaa natti ta'a.</p>
+      <span class="ins-tag" style="background:rgba(240,135,106,.09);color:#c05030;border:1px solid rgba(240,135,106,.2)">Amantaan keenya cimaa 🌟</span>
+    </div>
+
+    <div class="ins-card">
+      <div class="ins-icon" style="background:rgba(120,180,140,.1);border:1px solid rgba(120,180,140,.2)">🌙</div>
+      <h4>Galgala Boqonnaa — Keenya</h4>
+      <p>Sa'aa hedduu waliin bilbiluu hin barbaachisu. Galgala barnootaa booda boqachaa yoo jirtu, "akkamitti turte?" ergaan gabaabduu tokko qofti guyyaa kee naaf ibsa. Xiqqaan hedduu ta'a.</p>
+      <span class="ins-tag" style="background:rgba(120,180,140,.08);color:#386848;border:1px solid rgba(120,180,140,.2)">Xiqqaan hedduu ❤</span>
+    </div>
+
+    ${wt.trim()?`
+    <div class="ins-card" style="background:rgba(224,92,122,.03)">
+      <div class="ins-icon" style="background:rgba(224,92,122,.1);border:1px solid rgba(224,92,122,.15)">✍️</div>
+      <h4>Yaada Kee Nan Dubbise</h4>
+      <p style="font-family:'Lora',serif;font-style:italic;color:#7a3040;margin-bottom:8px">"${wt}"</p>
+      <p>Kana barreessiteef galateeffadha — dhugaa kee natti ibsuuf kan nama gammachiisu. Kanaan waloon hojjenna.</p>
+      <span class="ins-tag" style="background:rgba(224,92,122,.08);color:#c8415e;border:1px solid rgba(224,92,122,.2)">Dhugaa kee nan kabaja 🙏</span>
+    </div>`:''}
+
+    <div class="sec-title">🛠️ Karoora Waloon — Yonas Gochaan Mirkaneessa</div>
+
+    <div class="tips-card">
+      <h4>🌹 Tarkaanfii 5 — Keenya</h4>
+      <div class="tip-row">
+        <div class="tip-n">01</div>
+        <div class="tip-txt"><strong>Dilbata galgala sa'a 8</strong> — torban hunda bilbilna. Hin jijjiirruu, hin dagannuu. Yeroo murtaa'een amantaa cimsina.</div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-n">02</div>
+        <div class="tip-txt"><strong>Qormaata dura ergaa tokko:</strong> "Ni dandeessa — ogummaan kee jira — sittin amana 🌸" — qormaata booda "maal fakkaate?" gaafadhaa.</div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-n">03</div>
+        <div class="tip-txt"><strong>Study date waloon:</strong> ani hojii koo, ati barnoota kee — sa'aa tokko bilbilaan waloon. Fageenya too'anna — waloon cimsina.</div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-n">04</div>
+        <div class="tip-txt"><strong>Ji'a lama keessatti wal arguuf karoorfanna</strong> — karoorri murtaa'e qabaachuun qofti gammachuu guddaa kenna. "Yoom wal argina?" jedhi.</div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-n">05</div>
+        <div class="tip-txt"><strong>Waa'ee medicine baradha:</strong> "kaleessa maal barattu?" jechuu — barnoota kee jaalladheen, si jaaladhuu waan ta'eef waan kana godha.</div>
+      </div>
+    </div>
+
+    <div class="love-msg">
+      <p>"Balbala irratti wal agarre sun carraa ture — garuu amma itti fufuun filannoo keenya. Ani filannoo koo godhera. Si malee karoori koo hin guutamu."</p>
+      <div class="sig">— Yonas, si jaaladhee ❤ &nbsp;|&nbsp; Wallaggaa irraa</div>
+    </div>
+
+    <div class="btns-wrap">
+      <button class="btn btn-p" onclick="startQ()">🌸 &nbsp; Ammas Deebii Kenna</button>
+      <button class="btn btn-g" onclick="cpMsg()">📲 &nbsp; Telegram Yonas dhaaf Ergii</button>
+    </div>`;
+}
+
+function buildMsg(){
+  let lines=['🌹 Daro — App Jaalala irraa Deebii:',''];
+  QS.forEach(q=>{
+    if(q.type==='c'&&ans[q.key]!==undefined){
+      lines.push('❓ '+q.q);
+      lines.push('✅ '+q.opts[ans[q.key]].t);
+      lines.push('');
+    } else if(q.type==='t'&&ans[q.key]){
+      lines.push('❓ '+q.q);
+      lines.push('💬 "'+ans[q.key]+'"');
+      lines.push('');
+    }
+  });
+  lines.push('— Jaalala Keetiin, Daro ❤');
+  return lines.join('\n');
+}
+
+function cpMsg(){
+  const msg=buildMsg();
+  const tgUrl='https://t.me/yondan0011?text='+encodeURIComponent(msg);
+  window.open(tgUrl,'_blank');
+}
+
+function hearts(){
+  for(let i=0;i<3;i++)setTimeout(()=>{
+    const e=document.createElement('div');e.className='fheart';
+    e.textContent=['💕','🌸','♡','❤'][Math.floor(Math.random()*4)];
+    e.style.right=(20+Math.random()*80)+'px';
+    e.style.bottom=(40+Math.random()*60)+'px';
+    e.style.animationDelay=(Math.random()*.3)+'s';
+    document.body.appendChild(e);setTimeout(()=>e.remove(),2400);
+  },i*130);
+}
+
+function burst(){
+  const cs=['#e05c7a','#e8b84b','#f0876a','#ffffff','#ffc0cb'];
+  for(let i=0;i<28;i++)setTimeout(()=>{
+    const e=document.createElement('div');e.className='confetti-p';
+    e.style.cssText=`width:${6+Math.random()*6}px;height:${4+Math.random()*4}px;background:${cs[Math.floor(Math.random()*cs.length)]};left:${30+Math.random()*40}%;top:20%;animation-delay:${Math.random()*.4}s;transform:rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(e);setTimeout(()=>e.remove(),2200);
+  },i*45);
+}
+</script>
+</body>
+</html>
